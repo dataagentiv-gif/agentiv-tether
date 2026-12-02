@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { and, eq, ne } from "drizzle-orm";
+import { eq, like, or } from "drizzle-orm";
 import { db } from "@/db/client";
 import { campaignItems } from "@/db/schema";
 import { fail, ok } from "@/lib/api";
@@ -15,19 +15,27 @@ export async function POST(req: Request) {
   }
 
   const evt = JSON.parse(raw) as { event?: string; payload?: { id?: string; ack?: number } };
-  if (evt.event === "message.ack" && evt.payload?.id) {
-    const { id, ack } = evt.payload;
-    if (ack === -1) {
-      db.update(campaignItems)
-        .set({ status: "failed", error: "ack_error" })
-        .where(and(eq(campaignItems.wahaMessageId, id), ne(campaignItems.status, "delivered")))
-        .run();
-    } else if (typeof ack === "number" && ack >= 2) {
-      db.update(campaignItems)
-        .set({ status: "delivered", deliveredAt: Date.now() })
-        .where(and(eq(campaignItems.wahaMessageId, id), ne(campaignItems.status, "delivered")))
-        .run();
-    }
+  if (evt.event !== "message.ack" || !evt.payload?.id || typeof evt.payload.ack !== "number") return ok({ ok: true });
+  const { id, ack } = evt.payload;
+  if (ack !== -1 && ack < 2) return ok({ ok: true });
+
+  // ID ack bisa memakai chat @lid ("true_<lid>@lid_<key>") walau saat kirim kita dapat "true_<nomor>@c.us_<key>".
+  // <key> (bagian setelah "_" terakhir) sama di kedua format, jadi cocokkan lewat key.
+  const msgKey = id.split("_").pop()!;
+  const item = db
+    .select({ id: campaignItems.id, status: campaignItems.status })
+    .from(campaignItems)
+    .where(or(eq(campaignItems.wahaMessageId, id), like(campaignItems.wahaMessageId, `%${msgKey}`)))
+    .get();
+  if (!item) {
+    console.warn("[webhook] ack untuk pesan tak dikenal:", id);
+    return ok({ ok: true });
   }
+  if (item.status === "delivered") return ok({ ok: true }); // jangan turunkan status
+
+  db.update(campaignItems)
+    .set(ack === -1 ? { status: "failed", error: "ack_error" } : { status: "delivered", deliveredAt: Date.now() })
+    .where(eq(campaignItems.id, item.id))
+    .run();
   return ok({ ok: true });
 }
