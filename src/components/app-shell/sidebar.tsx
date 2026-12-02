@@ -83,7 +83,7 @@ export function Sidebar({ collapsed, onNavigate }: { collapsed: boolean; onNavig
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       <div className={cn("flex h-14 shrink-0 items-center gap-2.5 px-4", collapsed && "justify-center px-0")}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/logo-mark.svg" alt="" className="size-7" />
+        <img src="/brand/logo-mark.svg" alt="" className="size-9" />
         {!collapsed && (
           <div className="leading-none">
             <div className="text-[9px] font-medium tracking-[0.25em] text-muted-foreground">AGENTIV</div>

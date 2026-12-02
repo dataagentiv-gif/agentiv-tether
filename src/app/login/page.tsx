@@ -27,7 +27,7 @@ export default function LoginPage() {
       <form onSubmit={submit} className="w-full max-w-[360px] space-y-5 rounded-2xl border bg-card p-6">
         <div className="flex items-center justify-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-mark.svg" alt="" className="size-10" />
+          <img src="/brand/logo-mark.svg" alt="" className="size-12" />
           <div className="leading-none">
             <div className="text-[10px] font-medium tracking-[0.25em] text-muted-foreground">AGENTIV</div>
             <div className="text-xl font-bold">Tether</div>
