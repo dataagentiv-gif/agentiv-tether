@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Home, ListChecks, LogOut, Moon, MoreHorizontal, PencilLine, Plus, Settings, Sparkles, Sun, Trash2 } from "lucide-react";
 import { api } from "@/lib/client";
 import { cn } from "@/lib/utils";
+import { Brand } from "@/components/brand";
 import type { AgentSessionRow } from "@/lib/types";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
@@ -82,14 +83,7 @@ export function Sidebar({ collapsed, onNavigate }: { collapsed: boolean; onNavig
   return (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       <div className={cn("flex h-14 shrink-0 items-center gap-2.5 px-4", collapsed && "justify-center px-0")}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/logo-mark.svg" alt="" className="size-9" />
-        {!collapsed && (
-          <div className="leading-none">
-            <div className="text-[9px] font-medium tracking-[0.25em] text-muted-foreground">AGENTIV</div>
-            <div className="text-base font-bold">Tether</div>
-          </div>
-        )}
+        <Brand compact={collapsed} />
       </div>
 
       <nav className="space-y-0.5 px-2">
