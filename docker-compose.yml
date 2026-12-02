@@ -14,7 +14,8 @@ services:
     # tidak expose port ke host; hanya diakses service app lewat network internal
 
   app:
-    build: .
+    # image publik di Docker Hub; untuk build dari source pakai docker-compose.dev.yml
+    image: agentiv/tether:${TETHER_VERSION:-latest}
     restart: unless-stopped
     env_file: .env
     environment:
