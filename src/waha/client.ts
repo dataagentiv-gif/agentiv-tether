@@ -44,17 +44,30 @@ export async function sessionStatus(): Promise<{ status: WahaStatus; me: string 
   }
 }
 
+// Endpoint sesi WAHA versi baru: /api/sessions/{name}/{action}
 export async function start() {
-  const res = await call(`/api/sessions/start`, { method: "POST", body: JSON.stringify({ name: SESSION }) }, 15_000);
-  if (!res.ok && res.status !== 409 && res.status !== 422) throw new WahaError("waha_error", `${res.status} ${await res.text()}`);
+  const res = await call(`/api/sessions/${SESSION}`, {}, 10_000);
+  // sesi belum pernah dibuat -> buat sekaligus start
+  if (res.status === 404) {
+    await json(`/api/sessions`, { method: "POST", body: JSON.stringify({ name: SESSION, start: true }) }, 15_000);
+    return;
+  }
+  const { status } = res.ok ? await res.json() : { status: "" };
+  if (status === "STOPPED") {
+    await json(`/api/sessions/${SESSION}/start`, { method: "POST" }, 15_000);
+    return;
+  }
+  // FAILED (mis. QR kedaluwarsa) atau status lain -> restart supaya QR baru keluar.
+  // Catatan: POST .../start pada sesi FAILED dibalas 2xx oleh WAHA tapi tidak melakukan apa-apa.
+  await restart();
 }
 
 export async function logout() {
-  await json(`/api/sessions/logout`, { method: "POST", body: JSON.stringify({ name: SESSION }) }, 15_000);
+  await json(`/api/sessions/${SESSION}/logout`, { method: "POST" }, 15_000);
 }
 
 export async function restart() {
-  await json(`/api/sessions/restart`, { method: "POST", body: JSON.stringify({ name: SESSION }) }, 15_000);
+  await json(`/api/sessions/${SESSION}/restart`, { method: "POST" }, 15_000);
 }
 
 export async function qr(): Promise<Response> {

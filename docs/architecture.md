@@ -218,8 +218,9 @@ Header semua request: `X-Api-Key: ${WAHA_API_KEY}`, timeout 60 detik (upload med
 | Fungsi | Request WAHA |
 |---|---|
 | `sessionStatus()` | `GET /api/sessions/default` → `.status` ∈ `STOPPED, STARTING, SCAN_QR_CODE, WORKING, FAILED`; `.me.id` |
-| `start()` | `POST /api/sessions/start` `{"name":"default"}` (409 kalau sudah ada → abaikan) |
-| `logout()` | `POST /api/sessions/logout` `{"name":"default"}` |
+| `start()` | `GET /api/sessions/default`: 404 → `POST /api/sessions` `{"name":"default","start":true}`; `STOPPED` → `POST /api/sessions/default/start`; selain itu (mis. `FAILED`) → `restart()` (start pada sesi FAILED dibalas 2xx tapi no-op) |
+| `restart()` | `POST /api/sessions/default/restart` (dipakai juga saat QR kedaluwarsa → status `FAILED`) |
+| `logout()` | `POST /api/sessions/default/logout` |
 | `qr()` | `GET /api/default/auth/qr?format=image` |
 | `checkExists(phone)` | `GET /api/contacts/check-exists?phone=..&session=default` |
 | `sendText` | `POST /api/sendText` `{"session":"default","chatId":"6281234567890@c.us","text":"..."}` |

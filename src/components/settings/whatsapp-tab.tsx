@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { api } from "@/lib/client";
 import { cn } from "@/lib/utils";
@@ -38,7 +38,21 @@ export function WhatsAppTab() {
     return () => clearInterval(t);
   }, [waha]);
 
+  // QR WhatsApp memang berganti ~20 detik dan WAHA menyerah (FAILED) setelah beberapa putaran.
+  // Selama tab ini terbuka & user sedang menyambungkan, buat QR baru otomatis supaya scan tidak dikejar waktu.
+  const renewing = useRef(true); // halaman ini dibuka untuk menyambungkan WA; mati setelah ±10x renew tanpa scan
+  const renewCount = useRef(0);
+  useEffect(() => {
+    if (waha === "SCAN_QR_CODE") renewing.current = true;
+    if (waha === "WORKING") { renewing.current = false; renewCount.current = 0; }
+    if (waha !== "FAILED" || !renewing.current || busy) return;
+    if (renewCount.current >= 10) { renewing.current = false; return; } // ±10 menit tanpa scan -> berhenti, tampilkan tombol lagi
+    renewCount.current++;
+    api("/api/waha/session", { method: "POST", json: { action: "restart" } }).then(refresh).catch(() => {});
+  }, [waha, busy, refresh]);
+
   const act = async (action: "start" | "restart" | "logout") => {
+    if (action !== "logout") { renewing.current = true; renewCount.current = 0; }
     setBusy(true);
     try {
       await api("/api/waha/session", { method: "POST", json: { action } });
@@ -51,7 +65,7 @@ export function WhatsAppTab() {
   };
 
   if (!status) return <p className="text-sm text-muted-foreground">Memuat…</p>;
-  const l = LABEL[status.waha];
+  const l = status.waha === "FAILED" && renewing.current ? { text: "Membuat QR baru…", cls: "bg-warn/15 text-warn" } : LABEL[status.waha];
 
   return (
     <div className="space-y-5 rounded-2xl border bg-card p-6">
@@ -70,7 +84,8 @@ export function WhatsAppTab() {
             <li>Buka WhatsApp di HP</li>
             <li>Perangkat tertaut</li>
             <li>Tautkan perangkat</li>
-            <li>Scan QR ini (diperbarui otomatis tiap 15 detik)</li>
+            <li>Scan QR ini</li>
+            <li className="list-none pt-2 text-xs">Santai aja. QR berganti sendiri dan kalau kedaluwarsa langsung dibuatkan yang baru selama halaman ini terbuka.</li>
           </ol>
         </div>
       )}
