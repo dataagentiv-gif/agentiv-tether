@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none">
+  <title>Agentiv Tether</title>
+  <defs>
+    <linearGradient id="tf-g" x1="8" y1="12" x2="56" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34E8B0"/>
+      <stop offset="1" stop-color="#1FA2FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0B0F14"/>
+  <path d="M14 20 Q32 34 50 20" stroke="url(#tf-g)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M32 27 V48" stroke="url(#tf-g)" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="14" cy="20" r="5" fill="#34E8B0"/>
+  <circle cx="50" cy="20" r="5" fill="#1FA2FF"/>
+  <circle cx="32" cy="50" r="3.5" fill="#0B0F14" stroke="url(#tf-g)" stroke-width="3"/>
+  <text x="80" y="30" font-family="Geist, Inter, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.5" fill="#7A8794">AGENTIV</text>
+  <text x="79" y="52" font-family="Geist, Inter, system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.5" fill="currentColor">Tether</text>
+</svg>
