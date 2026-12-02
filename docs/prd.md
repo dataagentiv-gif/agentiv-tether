@@ -15,7 +15,7 @@ Follow-up client lewat WhatsApp dilakukan manual satu per satu. Kirim massal sek
 | Atribut | Nilai |
 |---|---|
 | Jumlah user per instance | 1 (owner instance) |
-| Login | 1 password dari env `APP_PASSWORD` |
+| Login | 1 password, default `123456`, diganti di Settings › Keamanan |
 | Nomor WA pengirim | 1 (sesi WAHA `default`) |
 | Bahasa UI | Indonesia |
 
@@ -32,7 +32,7 @@ Setelah user klik **Konfirmasi & Kirim**, kedua jalur membuat satu **Kampanye** 
 
 | ID | Fitur |
 |---|---|
-| F1 | Login 1 password, sesi cookie 30 hari |
+| F1 | Login 1 password, sesi cookie 30 hari. Password awal `123456` (atau `APP_PASSWORD` env bila diisi), bisa diganti di Settings › Keamanan (disimpan sebagai hash scrypt). Banner peringatan tampil selama masih `123456` |
 | F2 | Halaman WhatsApp: status sesi WAHA, tampilkan QR untuk scan, tombol logout/restart sesi |
 | F3 | Mode Manual: textarea baris `nomor \| pesan`, parse, normalisasi nomor, buang duplikat, lampiran opsional (1 per kampanye) |
 | F4 | Layar Konfirmasi: tabel nomor + pesan (editable per baris, hapus baris), preview lampiran, estimasi durasi & hari selesai |

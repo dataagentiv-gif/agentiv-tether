@@ -99,7 +99,7 @@ Aturan dependency: `worker/` dan `agent/` boleh import `db/`, `waha/`, `lib/`. `
 
 | Var | Contoh | Wajib |
 |---|---|---|
-| `APP_PASSWORD` | `ganti-ini-123` | Ya |
+| `APP_PASSWORD` | `ganti-ini-123` | Tidak. Password awal sebelum diganti di UI; kosong = `123456` |
 | `APP_SECRET` | 32+ char acak | Ya (kunci cookie + enkripsi API key) |
 | `DATA_DIR` | `/data` | Default `/data` |
 | `WAHA_URL` | `http://waha:3000` | Default ini |
@@ -128,6 +128,7 @@ Semua route di bawah `/api/*` kecuali `/api/auth/login` dan `/api/waha/webhook` 
 | `DELETE /api/campaigns/:id` | — | `{"ok":true}`. Status `running`/`paused_*` → 409 `campaign_active` |
 | `DELETE /api/agent/sessions/:id` | — | `{"ok":true}`. Status `running` → 409 `session_running` |
 | `POST /api/campaigns/:id/action` | `{"action":"pause"\|"resume"\|"cancel"}` | `{"status":"paused_user"}` |
+| `PUT /api/settings/password` | `{"current":"123456","next":"rahasia-baru"}` | `{"ok":true}`. Salah → 403 `wrong_password`; `next` = `123456` → 422 `weak_password` |
 | `GET/PUT /api/settings` | PUT: `{"dailyLimit":100,"minDelaySec":30,"maxDelaySec":240,"windowStart":"08:00","windowEnd":"20:00","timezone":"Asia/Jakarta"}` | settings |
 | `GET/POST /api/providers` | POST: `{"name":"OpenRouter","baseUrl":"https://openrouter.ai/api/v1","apiKey":"sk-or-..."}` | `[{"id":1,"name":"OpenRouter","baseUrl":"...","apiKeyHint":"sk-or-...a1b2","models":[...]}]` |
 | `PUT/DELETE /api/providers/:id` | PUT: field yang berubah; `apiKey` kosong = tidak diubah | provider |
@@ -248,7 +249,10 @@ ID tidak ditemukan → abaikan, balas 200.
 
 ## 8. Auth
 
-- `POST /api/auth/login` bandingkan dengan `APP_PASSWORD` via `crypto.timingSafeEqual`.
+- `POST /api/auth/login` → `checkPassword()` (`src/lib/password.ts`): bila `settings.password_hash` ada, verifikasi scrypt (`scrypt$<salt hex>$<hash hex>`); bila null, bandingkan `timingSafeEqual` dengan `APP_PASSWORD` env atau `123456`.
+- `PUT /api/settings/password` `{"current","next"}` → verifikasi `current`, `next` min 6 karakter dan bukan `123456`, simpan hash. Cookie lain tidak dicabut (single-user).
+- `GET /api/status` menyertakan `defaultPassword: true` selama login masih `123456` → UI menampilkan banner.
+- `GET /api/settings` tidak pernah mengirim `password_hash`.
 - Cookie `tether_session` = `<exp_unix>.<hmac_sha256(exp_unix, APP_SECRET) base64url>`, `HttpOnly`, `SameSite=Lax`, `Secure` jika request https, umur 30 hari.
 - `middleware.ts` verifikasi cookie untuk semua path kecuali `/login`, `/api/auth/login`, `/api/waha/webhook`, `/_next/*`, `/brand/*`.
 - Rate limit login: 5 gagal / 15 menit per IP (Map in-memory). `// ponytail: in-memory, hilang saat restart; cukup untuk single-user`.

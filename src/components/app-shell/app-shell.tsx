@@ -107,6 +107,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
         <CampaignBar />
+        {status?.defaultPassword && pathname !== "/settings" && (
+          <Link href="/settings?tab=keamanan" className="shrink-0 border-b bg-warn/10 px-4 py-1.5 text-xs text-warn hover:bg-warn/15">
+            Password login masih <b className="font-mono">123456</b>. Ganti di Settings › Keamanan.
+          </Link>
+        )}
         <main className="min-h-0 flex-1 overflow-y-auto">{children}</main>
       </div>
     </div>

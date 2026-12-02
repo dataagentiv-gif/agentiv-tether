@@ -103,6 +103,12 @@ Pilih model yang tidak mendukung tools atau isi API key salah. **Verifikasi:** b
 ### A16 — Webhook aman
 `curl -X POST localhost:3000/api/waha/webhook -d '{"event":"message.ack",...}'` tanpa/salah `X-Webhook-Hmac` → 401 dan status item tidak berubah.
 
+### A18 — Password default & ganti password (F1)
+1. Instance baru tanpa `APP_PASSWORD` → login `123456` berhasil, banner kuning "Password login masih 123456" tampil.
+2. Settings › Keamanan: password lama salah → "Password lama salah."; password baru `123456` → ditolak.
+3. Ganti ke password baru → banner hilang; logout → `123456` ditolak, password baru diterima.
+4. `GET /api/settings` tidak mengandung `passwordHash`.
+
 ### A17 — Hapus (F14)
 1. Hapus kampanye `running` → tombol disabled + tooltip "Batalkan dulu kampanye ini"; API → 409.
 2. Hapus kampanye `completed` (dialog) → hilang dari list, `campaign_items`-nya terhapus, sesi agent terkait tetap ada.

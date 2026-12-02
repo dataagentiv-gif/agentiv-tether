@@ -4,6 +4,7 @@ import { campaigns, ACTIVE_STATUSES } from "@/db/schema";
 import { ok } from "@/lib/api";
 import { getSettings, sentToday, isInWindow } from "@/lib/settings";
 import { sessionStatus } from "@/waha/client";
+import { isDefaultPassword } from "@/lib/password";
 
 export const dynamic = "force-dynamic";
 
@@ -23,5 +24,6 @@ export async function GET() {
     window: { open: isInWindow(Date.now(), s), start: s.windowStart, end: s.windowEnd, timezone: s.timezone },
     activeCampaignId: active?.id ?? null,
     activeCampaign: active ?? null,
+    defaultPassword: isDefaultPassword(),
   });
 }

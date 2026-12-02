@@ -1,8 +1,8 @@
-import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { body, fail } from "@/lib/api";
 import { COOKIE, MAX_AGE, signSession } from "@/lib/auth";
+import { checkPassword } from "@/lib/password";
 
 // ponytail: rate limit in-memory, hilang saat restart; cukup untuk single-user
 const attempts = new Map<string, number[]>();
@@ -16,9 +16,7 @@ export async function POST(req: Request) {
   const b = await body(req, z.object({ password: z.string() }));
   if (b instanceof Response) return b;
 
-  const a = Buffer.from(b.password);
-  const e = Buffer.from(process.env.APP_PASSWORD ?? "");
-  if (!e.length || a.length !== e.length || !crypto.timingSafeEqual(a, e)) {
+  if (!checkPassword(b.password)) {
     attempts.set(ip, [...recent, Date.now()]);
     return fail(401, "invalid_password", "Password salah.");
   }

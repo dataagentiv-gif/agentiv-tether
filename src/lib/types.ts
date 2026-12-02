@@ -9,6 +9,7 @@ export type Status = {
   window: { open: boolean; start: string; end: string; timezone: string };
   activeCampaignId: number | null;
   activeCampaign: { id: number; name: string; status: CampaignStatus; total: number; nextSendAt: number | null } | null;
+  defaultPassword: boolean;
 };
 
 export type Attachment = { id: string; filename: string; mime: string; kind: "image" | "file"; size: number };

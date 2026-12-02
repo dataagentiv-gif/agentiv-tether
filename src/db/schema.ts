@@ -14,6 +14,8 @@ export const settings = sqliteTable(
     windowStart: text("window_start").notNull().default("08:00"),
     windowEnd: text("window_end").notNull().default("20:00"),
     timezone: text("timezone").notNull().default("Asia/Jakarta"),
+    // null = belum pernah diganti -> pakai APP_PASSWORD env atau default "123456"
+    passwordHash: text("password_hash"),
     updatedAt: integer("updated_at").notNull().default(now),
   },
   (t) => [

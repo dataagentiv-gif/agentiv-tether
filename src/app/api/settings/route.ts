@@ -26,7 +26,8 @@ const Schema = z
   .refine((v) => v.maxDelaySec >= v.minDelaySec, { message: "Jeda maks harus ≥ jeda min.", path: ["maxDelaySec"] });
 
 const view = () => {
-  const { id: _id, updatedAt: _u, ...s } = getSettings();
+  // passwordHash tidak boleh keluar dari server
+  const { id: _id, updatedAt: _u, passwordHash: _p, ...s } = getSettings();
   return s;
 };
 

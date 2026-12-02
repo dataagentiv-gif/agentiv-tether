@@ -7,11 +7,11 @@ Spesifikasi lengkap ada di [`docs/`](docs/): [prd](docs/prd.md) · [architecture
 ## Jalankan (Docker)
 
 ```bash
-cp .env.example .env          # isi APP_PASSWORD, APP_SECRET, WAHA_API_KEY, WAHA_HOOK_HMAC_KEY
+cp .env.example .env          # isi APP_SECRET, WAHA_API_KEY, WAHA_HOOK_HMAC_KEY
 docker compose up -d --build
 ```
 
-Buka `http://localhost:3000` → login → **Settings › WhatsApp** → Mulai sesi → scan QR → **Settings › Provider AI** → tambah provider + sync model.
+Buka `http://localhost:3000` → login dengan `123456` → **Settings › Keamanan** ganti password → **Settings › WhatsApp** → Mulai sesi → scan QR → **Settings › Provider AI** → tambah provider + sync model.
 
 Data (SQLite, upload, sesi WhatsApp) tersimpan di `./data`. Backup = salin folder itu saat container mati.
 
