@@ -1,0 +1,44 @@
+[
+  {
+    "id": "whatsapp",
+    "halaman": ["settings", "beranda"],
+    "judul": "1. Sambungkan WhatsApp",
+    "teks": "Buka Settings › WhatsApp, klik Mulai sesi, lalu di HP buka WhatsApp › Perangkat tertaut › Tautkan perangkat dan scan QR-nya. Tidak perlu buru-buru: kalau QR kedaluwarsa, yang baru dibuat otomatis selama halaman ini terbuka.",
+    "video": "whatsapp.webm"
+  },
+  {
+    "id": "provider",
+    "halaman": ["settings", "agent"],
+    "judul": "2. Tambah provider AI (untuk mode Agent)",
+    "teks": "Settings › Provider AI › Tambah provider. Pilih preset (OpenRouter, DeepSeek, OpenAI, dll), tempel API key, simpan, lalu klik Sync models. Kalau provider tidak punya daftar model, ketik ID model manual.",
+    "video": "provider.webm"
+  },
+  {
+    "id": "pengiriman",
+    "halaman": ["settings"],
+    "judul": "3. Atur kuota, jeda, dan jam kirim",
+    "teks": "Settings › Pengiriman: kuota harian (default 100), jeda acak antar pesan, jam kirim, dan simulasi mengetik. Pesan hanya dikirim di dalam jam kirim; kalau kuota habis, kampanye lanjut otomatis besok.",
+    "video": "pengiriman.webm"
+  },
+  {
+    "id": "manual",
+    "halaman": ["manual", "beranda"],
+    "judul": "4. Kirim manual",
+    "teks": "Tempel satu baris per nomor dengan format nomor | pesan. Boleh tambah satu lampiran (gambar atau dokumen). Klik Lanjut ke konfirmasi, cek tabelnya (pesan bisa diedit atau barisnya dihapus), lalu Konfirmasi & Kirim.",
+    "video": "manual.webm"
+  },
+  {
+    "id": "agent",
+    "halaman": ["agent", "beranda"],
+    "judul": "5. Susun pesan dengan Agent",
+    "teks": "Buat Sesi baru, pilih model di kanan atas, lalu tempel nomor beserta nama/konteks. Bilang kalau sudah punya draft, atau minta dibuatkan. Agent menulis pesan berbeda per nomor dan menampilkan tabel konfirmasi yang sama dengan mode Manual.",
+    "video": "agent.webm"
+  },
+  {
+    "id": "kampanye",
+    "halaman": ["kampanye", "agent", "manual"],
+    "judul": "6. Pantau kampanye",
+    "teks": "Halaman Kampanye menampilkan status tiap nomor: Terkirim ✓, Diterima ✓✓, atau Gagal beserta alasannya. Kampanye bisa dijeda, dilanjutkan, atau dibatalkan. Di mode Agent, laporan akhir muncul di chat dan sesinya terkunci.",
+    "video": "kampanye.webm"
+  }
+]

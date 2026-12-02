@@ -168,7 +168,18 @@ Jika WAHA bukan `WORKING`: banner merah di atas kartu "WhatsApp belum terhubung.
 | **Pengiriman** | Kuota harian (number), Jeda min & maks (detik, tampil juga dalam menit), Jam mulai & selesai (`<input type="time">`), Zona waktu (select, default Asia/Jakarta). Tombol Simpan. Validasi inline: "Jeda maks harus ≥ jeda min." |
 | **Provider AI** | Daftar provider (kartu: nama, base URL, key hint, jumlah model). **Tambah provider** → dialog: pilih preset (mengisi nama & base URL) → API key (password field) → Simpan. Per provider: tombol **Sync models**, input "Tambah model manual", daftar model (hapus per model), Edit, Hapus |
 
-## 6. Teks & nada
+## 6. Tutorial & brand (pola CAPIO)
+
+| Elemen | Perilaku |
+|---|---|
+| Brand sidebar | `[logo] Tether │ by [agentiv]` + `v<versi>` kecil di bawahnya (`src/components/brand.tsx`). Login: semua satu baris. Versi diambil dari `package.json` → `NEXT_PUBLIC_APP_VERSION` |
+| Logo Agentiv | `public/brand/agentiv.png` (tema terang) / `agentiv-light.png` (tema gelap, teks diputihkan) |
+| Tombol **▶ Cara pakai** | Di header samping judul halaman. Membuka modal berisi langkah + video untuk halaman itu (`halaman` di `panduan.json`). Berdenyut sampai panduan pernah dibuka (`localStorage tether-panduan-dilihat`) |
+| Tombol bantuan melayang | Kanan bawah: **Panduan** (`/panduan`, semua langkah) + **Laporkan masalah** (GitHub issues). Disembunyikan di chat Agent agar tidak menutupi tombol kirim |
+| Sumber data | `public/panduan/panduan.json` + `public/panduan/*.webm` |
+| Rekam ulang video | `npm run rekam-panduan [adegan…]` → `scripts/rekam-panduan.mjs` menjalankan WAHA & LLM tiruan + `next dev :3200` dengan data sementara, merekam via Playwright (Edge/Chrome terpasang, kursor hijau), lalu ffmpeg → VP9 1024px. Jalankan ulang setiap UI berubah |
+
+## 7. Teks & nada
 - Bahasa Indonesia baku-santai, kalimat pendek. Pakai "kamu" untuk user.
 - Tidak pernah menampilkan stack trace. Semua error dari API memakai field `message`.
 - Toast (Sonner) untuk aksi sukses: "Kampanye dibuat", "Pengaturan disimpan", "23 model ditambahkan".

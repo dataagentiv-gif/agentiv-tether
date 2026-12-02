@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { CampaignBadge } from "@/components/status-badge";
 import { Sidebar } from "./sidebar";
 import { useStatus } from "./status-context";
+import { Bantuan, CaraPakai, halamanDari } from "@/components/help/panduan";
 
 function titleOf(p: string) {
   if (p === "/") return "Beranda";
@@ -14,6 +15,7 @@ function titleOf(p: string) {
   if (p.startsWith("/agent")) return "Agent";
   if (p.startsWith("/campaigns")) return "Kampanye";
   if (p.startsWith("/settings")) return "Settings";
+  if (p.startsWith("/panduan")) return "Panduan";
   return "Agentiv Tether";
 }
 
@@ -67,6 +69,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const halaman = halamanDari(pathname);
   const waState = status?.waha;
   const dot = waState === "WORKING" ? "bg-brand" : waState === "STARTING" || waState === "SCAN_QR_CODE" ? "bg-warn" : "bg-danger";
 
@@ -94,6 +97,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {collapsed ? <PanelLeftOpen className="size-5" /> : <PanelLeftClose className="size-5" />}
           </button>
           <h1 className="truncate text-base font-semibold">{titleOf(pathname)}</h1>
+          {halaman && <CaraPakai key={halaman} halaman={halaman} />}
           <div className="ml-auto flex items-center gap-3">
             <Link href="/settings?tab=whatsapp" title={`WhatsApp: ${waState ?? "memuat…"}`} className="flex items-center gap-2 rounded-full px-2 py-1 text-xs text-muted-foreground hover:bg-muted">
               <span className={cn("size-2 rounded-full", status ? dot : "bg-muted-foreground/40")} />
@@ -113,6 +117,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
         )}
         <main className="min-h-0 flex-1 overflow-y-auto">{children}</main>
+        {/* di chat agent tombol melayang menutupi tombol kirim; Cara pakai tetap ada di header */}
+        {!pathname.startsWith("/agent/") && <Bantuan />}
       </div>
     </div>
   );

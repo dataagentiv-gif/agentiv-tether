@@ -1,6 +1,6 @@
 {
   "name": "agentiv-tether",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --no-warnings --test src/lib/phone.test.ts src/worker/gates.test.ts",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "rekam-panduan": "node scripts/rekam-panduan.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -39,6 +40,7 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
+    "playwright-core": "^1.65.2",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
