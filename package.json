@@ -16,6 +16,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "drizzle-orm": "^0.45.4",
+    "geist": "^1.9.2",
     "lucide-react": "^1.85.0",
     "next": "15.5.29",
     "openai": "^7.68.0",
