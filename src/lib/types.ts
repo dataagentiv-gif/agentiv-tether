@@ -70,6 +70,7 @@ export type Settings = {
   windowStart: string;
   windowEnd: string;
   timezone: string;
+  typingEnabled: boolean;
 };
 
 export type Provider = {

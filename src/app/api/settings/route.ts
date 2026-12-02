@@ -14,6 +14,7 @@ const Schema = z
     maxDelaySec: z.number().int().max(3600),
     windowStart: HHMM,
     windowEnd: HHMM,
+    typingEnabled: z.boolean(),
     timezone: z.string().refine((tz) => {
       try {
         new Intl.DateTimeFormat("en", { timeZone: tz });

@@ -29,6 +29,7 @@
 | `window_start` | TEXT | `'08:00'` | format `HH:MM` |
 | `window_end` | TEXT | `'20:00'` | format `HH:MM`, boleh < start (lewat tengah malam). Sama dengan start = 24 jam |
 | `timezone` | TEXT | `'Asia/Jakarta'` | IANA tz |
+| `typing_enabled` | INTEGER (boolean) | 1 | simulasi "sedang mengetik…" sebelum kirim |
 | `password_hash` | TEXT NULL | NULL | `scrypt$<salt>$<hash>`; NULL = pakai `APP_PASSWORD` env / `123456`. Tidak pernah dikirim ke client |
 | `updated_at` | INTEGER | now | |
 

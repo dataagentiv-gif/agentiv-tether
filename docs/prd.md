@@ -41,7 +41,7 @@ Setelah user klik **Konfirmasi & Kirim**, kedua jalur membuat satu **Kampanye** 
 | F7 | Status per pesan: `pending → sending → sent → delivered` / `failed` / `cancelled`, dari respons API + webhook ack WAHA |
 | F8 | Kontrol kampanye: Pause, Resume, Cancel |
 | F9 | Laporan kampanye: jumlah per status + daftar gagal beserta alasan. Untuk kampanye dari agent, laporan diposting sebagai pesan terakhir di thread chat, lalu sesi agent dikunci (read-only) |
-| F10 | Settings → Pengiriman: kuota harian (default 100), jeda min/max (default 30/240 detik), jam kirim (default 08:00–20:00), zona waktu (default `Asia/Jakarta`) |
+| F10 | Settings → Pengiriman: kuota harian (default 100), jeda min/max (default 30/240 detik), jam kirim (default 08:00–20:00), zona waktu (default `Asia/Jakarta`), simulasi mengetik (default nyala) |
 | F11 | Settings → Provider AI: CRUD provider OpenAI-compatible (nama, base URL, API key terenkripsi), preset (OpenRouter, DeepSeek, OpenAI, Groq, Together), tombol Sync Models (`GET {base_url}/models`) + tambah model manual |
 | F12 | Riwayat Kampanye: daftar semua kampanye (manual & agent) + detail per pesan |
 | F13 | Docker: `docker-compose.yml` berisi service `app` + `waha`, volume persisten `./data` |

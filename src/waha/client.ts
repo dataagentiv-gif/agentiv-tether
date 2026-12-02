@@ -79,6 +79,14 @@ export async function checkExists(phone: string): Promise<boolean> {
   return Boolean(j.numberExists);
 }
 
+/** Status "sedang mengetik…" di chat penerima. Gagal = diabaikan (kosmetik, tidak boleh menggagalkan kirim). */
+export async function typing(phone: string, on: boolean) {
+  try {
+    const res = await call(on ? `/api/startTyping` : `/api/stopTyping`, { method: "POST", body: JSON.stringify({ session: SESSION, chatId: `${phone}@c.us` }) }, 10_000);
+    if (!res.ok) console.warn(`[waha] ${on ? "startTyping" : "stopTyping"} ${res.status}`);
+  } catch {}
+}
+
 export type SendFile = { mimetype: string; filename: string; data: string };
 
 /** Kirim teks / gambar / file. Kembalikan ID pesan WAHA. */

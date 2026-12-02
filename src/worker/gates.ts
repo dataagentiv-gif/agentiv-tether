@@ -43,6 +43,15 @@ export function isInWindow(ms: number, s: Pick<GateSettings, "windowStart" | "wi
   return start < end ? m >= start && m < end : m >= start || m < end;
 }
 
+/**
+ * Lama simulasi mengetik: 2 detik + 1 detik per 20 karakter, maks 8 detik, ±20% acak.
+ * `rand` di-inject supaya bisa dites.
+ */
+export function typingMs(message: string, rand = Math.random) {
+  const base = Math.min(8000, 2000 + (message.length / 20) * 1000);
+  return Math.round(base * (0.8 + rand() * 0.4));
+}
+
 /** Awal hari ini (00:00 lokal tz) dalam unix ms. */
 export function startOfLocalDay(ms: number, tz: string) {
   const { minutes, seconds } = localParts(ms, tz);

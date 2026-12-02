@@ -222,6 +222,7 @@ Header semua request: `X-Api-Key: ${WAHA_API_KEY}`, timeout 60 detik (upload med
 | `restart()` | `POST /api/sessions/default/restart` (dipakai juga saat QR kedaluwarsa → status `FAILED`) |
 | `logout()` | `POST /api/sessions/default/logout` |
 | `qr()` | `GET /api/default/auth/qr?format=image` |
+| `typing(phone, on)` | `POST /api/startTyping` / `POST /api/stopTyping` `{"session":"default","chatId":"..@c.us"}`; error diabaikan + `console.warn` |
 | `checkExists(phone)` | `GET /api/contacts/check-exists?phone=..&session=default` |
 | `sendText` | `POST /api/sendText` `{"session":"default","chatId":"6281234567890@c.us","text":"..."}` |
 | `sendImage` | `POST /api/sendImage` `{"session":"default","chatId":"..","file":{"mimetype":"image/jpeg","filename":"promo.jpg","data":"<base64>"},"caption":"<pesan>"}` |
@@ -403,6 +404,7 @@ if !item: finish(c); return
 set item.status=sending
 if !waha.checkExists(item.phone).numberExists:
     item.status=failed, error=not_on_whatsapp; return          # tanpa jeda, tanpa kuota
+if s.typing_enabled: startTyping → tunggu typingMs(pesan) → stopTyping   # 2 dtk + 1 dtk/20 karakter, maks 8 dtk, ±20%; gagal diabaikan
 try  send (text / image / file sesuai attachment)
      item.status=sent, sent_at=now, waha_message_id=...
 catch item.status=failed, error=<kode §10.4>, sent_at=null

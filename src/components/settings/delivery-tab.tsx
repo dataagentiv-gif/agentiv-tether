@@ -6,6 +6,7 @@ import type { Settings } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 
 const ZONES = ["Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura", "Asia/Singapore", "UTC"];
 const field = "h-9 w-full rounded-[10px] border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
@@ -70,6 +71,15 @@ export function DeliveryTab() {
         <select id="tz" value={s.timezone} onChange={(e) => set("timezone", e.target.value)} className={field}>
           {zones.map((z) => <option key={z} value={z} className="bg-popover">{z}</option>)}
         </select>
+      </div>
+      <div className="flex items-start justify-between gap-4 rounded-xl border p-4">
+        <div className="space-y-1">
+          <Label htmlFor="typing">Simulasi mengetik</Label>
+          <p className="text-xs text-muted-foreground">
+            Penerima melihat &quot;sedang mengetik…&quot; 2–8 detik (tergantung panjang pesan) sebelum pesan masuk. Membuat pengiriman lebih mirip manusia.
+          </p>
+        </div>
+        <Switch id="typing" checked={s.typingEnabled} onCheckedChange={(v) => set("typingEnabled", v)} />
       </div>
       <Button onClick={save} disabled={busy || !!delayErr} className="rounded-[10px]">Simpan</Button>
     </div>

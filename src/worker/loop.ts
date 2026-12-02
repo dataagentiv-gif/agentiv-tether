@@ -6,7 +6,7 @@ import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { db, DATA_DIR } from "@/db/client";
 import { agentMessages, agentSessions, attachments, campaignItems, campaigns, type CampaignStatus } from "@/db/schema";
 import { getSettings, quotaLeft } from "@/lib/settings";
-import { isInWindow } from "./gates";
+import { isInWindow, typingMs } from "./gates";
 import * as waha from "@/waha/client";
 
 const TICK_MS = 5_000;
@@ -99,6 +99,12 @@ export async function tick(now = Date.now()) {
       return scheduleNext(c.id, s.minDelaySec, s.maxDelaySec);
     }
     file = { kind: a.kind, mimetype: a.mime, filename: a.filename, data: fs.readFileSync(p).toString("base64") };
+  }
+
+  if (s.typingEnabled) {
+    await waha.typing(item.phone, true);
+    await new Promise((r) => setTimeout(r, typingMs(item.message)));
+    await waha.typing(item.phone, false);
   }
 
   try {
